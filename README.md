@@ -125,7 +125,8 @@ update information; a library's archives and XCFrameworks; all attached to
 the tag's release (a pre-release when the tag has a `-`).
 
 The workflows write the version first ([`scripts/stamp-version.sh`](scripts/stamp-version.sh)),
-by key, into every Xcode project, `.xcconfig`, Info.plist and app GNUmakefile,
+by key, into every Xcode project, `.xcconfig`, Info.plist, theme plist
+(`GSThemeVersion`) and app GNUmakefile,
 so a repository keeps no stamping of its own: `APP_VERSION` (`1.2.3`, or
 `0.0.0-build<n>`) and `BUILD_NUMBER` (CFBundleVersion, which Sparkle
 compares: 1000 and the commit count, so the same commit has the same number

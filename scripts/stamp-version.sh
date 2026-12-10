@@ -24,6 +24,8 @@
 #   an old-style one  ApplicationRelease = display, and FullVersionID beside it;
 #                     CFBundleVersion = build where it has one (WinSparkle's
 #                     version, which it compares with the Windows appcast's)
+#   a theme's old-style one   GSThemeVersion = display, which GNUstep's
+#                     theme preferences show
 #   an app's GNUmakefile (one with APP_NAME)   VERSION = display; a library's
 #                     VERSION is its soname's, and is left alone
 #
@@ -75,6 +77,8 @@ for path in sys.stdin.read().split("\0"):
             text = re.sub(r"^(\s*)(ApplicationRelease\s*=\s*\"[^\"]*\";)",
                           lambda m: "%s%s\n%sFullVersionID = \"%s\";" % (m.group(1), m.group(2), m.group(1), display),
                           text, count=1, flags=re.M)
+    elif path.endswith(".plist") and re.search(r"^\s*GSThemeVersion\s*=", text, re.M):
+        text, _ = sub(text, r"(?m)(^\s*GSThemeVersion\s*=\s*\")([^\"]*)(\";)", display)
     elif path.endswith("GNUmakefile") and re.search(r"^APP_NAME\s*[+:]?=", text, re.M):
         text, _ = sub(text, r"(?m)(^VERSION\s*=\s*)(.*)()$", display)
     if text != before:
