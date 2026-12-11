@@ -36,7 +36,7 @@ runs:
         echo "out=$(cygpath -w "$out")" >> "$GITHUB_OUTPUT"
         echo "msys=$(cygpath -w /)" >> "$GITHUB_OUTPUT"
         echo "toolchain=$(cygpath -w "${MINGW_PREFIX:-/clang64}/bin")" >> "$GITHUB_OUTPUT"
-        (. "$CONFIG"; echo "name=$NAME"; echo "default=$DEFAULT"; echo "smoke=${SMOKE:-}"; echo "stays_up=${SMOKE_STAYS_UP:-}") >> "$GITHUB_OUTPUT"
+        (. "$CONFIG"; echo "name=$NAME"; echo "default=$DEFAULT"; echo "smoke=${SMOKE:-}"; echo "stays_up=${SMOKE_STAYS_UP:-}"; echo "theme=${THEME:-WinUXTheme}") >> "$GITHUB_OUTPUT"
 
     # gnustep-packager at the commit this repository was tested with: moved
     # here, on purpose, never by a branch moving.
@@ -92,6 +92,7 @@ runs:
         DEFAULT: ${{ steps.stage.outputs.default }}
         SMOKE: ${{ steps.stage.outputs.smoke }}
         STAYS_UP: ${{ steps.stage.outputs.stays_up }}
+        THEME: ${{ steps.stage.outputs.theme }}
       run: |
         $ErrorActionPreference = "Stop"
         $log = Join-Path $env:RUNNER_TEMP "smoke-install.log"
@@ -120,6 +121,10 @@ runs:
             if (-not $app.WaitForExit(120000)) { $app | Stop-Process -Force; throw "$exe $env:SMOKE did not exit within 120 seconds" }
             Get-Content $out, $err
             if ($app.ExitCode) { throw "$exe $env:SMOKE exited $($app.ExitCode)" }
+            # A self-test that says which theme it was given, started with no
+            # argument naming one, was given the runtime's.
+            $said = Select-String -Path $out -Pattern '^GSTheme: (.*)$' | Select-Object -First 1
+            if ($said -and $said.Matches[0].Groups[1].Value.Trim() -ne $env:THEME) { throw "$exe started with GSTheme $($said.Matches[0].Groups[1].Value), not the runtime's $env:THEME" }
           } else {
             # No self-test: started bare, it is still running a while later,
             # and said nothing of a nib it could not load (an app without its

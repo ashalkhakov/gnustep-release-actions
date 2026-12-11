@@ -87,6 +87,14 @@ tools=$(dirname "$(find "$stage/runtime" -name defaults.exe | head -n 1)")
 mkdir -p "$stage/runtime/bin"
 cp "$tools/defaults.exe" "$stage/runtime/bin/"
 
+# The theme as the runtime's own default, in GlobalDefaults.plist beside
+# GNUstep.conf: every app in it has that look however it is started (the
+# shortcut, the portable .zip, a command line, another app), and a theme the
+# user chooses still wins.
+globals="$(dirname "$base_dll")/GlobalDefaults.plist"
+[ ! -e "$globals" ] || { echo "::error::the stack already has $globals" >&2; exit 1; }
+printf '{\n  GSTheme = "%s";\n}\n' "$THEME" > "$globals"
+
 # Fontconfig's configuration (cairo finds fonts through it), MSYS2's, which
 # reads Windows' own fonts folder: the launcher points FONTCONFIG_FILE at
 # runtime\etc\fonts\fonts.conf when it is there.

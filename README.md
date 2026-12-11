@@ -150,8 +150,10 @@ it is given.
 the GNUstep stack, as Linux does. An application with
 `.github/release/windows.conf` also gets an installer,
 `<NAME>-<version>-win64.msi`, made by [`msi/`](msi/msi.sh) with
-gnustep-packager: its apps, the GNUstep runtime beside them, WinUXTheme
-(Windows' own look, menus in the window). `NAME`, `APPS` and `DEFAULT` are
+gnustep-packager: its apps, the GNUstep runtime beside them and its theme,
+`THEME` (default WinUXTheme), the runtime's own default (its
+`GlobalDefaults.plist`), so every app in it has that look however it is
+started. `NAME`, `APPS` and `DEFAULT` are
 needed; `ICON` is an `.ico` or a PNG of at most 256x256. The installed app is
 smoke-tested with only Windows and its runtime on `PATH`: `SMOKE` starts it
 with arguments it must exit 0 from (a self-test), or, for an app with none,

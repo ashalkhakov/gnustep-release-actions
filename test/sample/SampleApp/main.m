@@ -22,6 +22,7 @@
   [self.window makeKeyAndOrderFront:nil];
   if (self.selfTest) {
     BOOL ok = [label.stringValue isEqualToString:@"Hello, world"] && self.window.isVisible;
+    printf("GSTheme: %s\n", [[[NSUserDefaults standardUserDefaults] stringForKey:@"GSTheme"] UTF8String] ?: "");
     printf("self-test: %s\n", ok ? "passed" : "FAILED");
     exit(ok ? 0 : 1);
   }
