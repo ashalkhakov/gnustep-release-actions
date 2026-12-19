@@ -39,7 +39,10 @@ install:
 - on Linux, what the repository installs into the GNUstep prefix
   (`DESTDIR/opt/gnustep/...`, gnustep-make's own `DESTDIR`);
 - on macOS, each app by its bundle name (`DESTDIR/SimpleNotes.app`), and a
-  library's XCFrameworks (`DESTDIR/ODataKit.xcframework`);
+  library's XCFrameworks (`DESTDIR/ODataKit.xcframework`), loadable bundles
+  (`DESTDIR/PlugIns`) and tools for a build (`DESTDIR/bin`), any of them: a
+  library whose framework is Apple's on a Mac has only its tools
+  (FreeCoreData's `bin/momc`);
 - for iOS, each app in `DESTDIR/iphoneos` and `DESTDIR/iphonesimulator`.
 
 [`test/sample`](test/sample) is the smallest repository that does all of it,
